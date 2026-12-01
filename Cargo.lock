@@ -407,9 +407,9 @@ dependencies = [
 
 [[package]]
 name = "libquickjs-ng-sys"
-version = "0.13.1"
+version = "0.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7ff602f27b4336428a16f9f7d373d7436139afedf31ec9be02829d639f02a954"
+checksum = "9c81e864c33a1d1543f2f651d7622de0e8fb9b8e0c50b808eee606c056dd02e2"
 dependencies = [
  "bindgen",
  "cc",
