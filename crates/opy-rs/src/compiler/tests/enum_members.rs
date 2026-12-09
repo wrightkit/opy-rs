@@ -30,6 +30,30 @@ fn numeric_team_member_reaches_the_canonical_catalog_identity() {
 }
 
 #[test]
+fn hero_added_after_the_pinned_export_reaches_the_canonical_identity() {
+    // Hudson is official-source-only in the workshop-rs catalog and absent
+    // from the pinned OverPy reference data, so the catalog is the only
+    // source for the member. The spelling stays advertised and lowers to
+    // the canonical hero value.
+    let source = "rule \"new hero\":\n    @Event global\n    createDummy(Hero.HUDSON, Team.ALL, 0, vect(0, 0, 0))\n";
+    let artifact = Compiler::new()
+        .expect("released Workshop contract must load")
+        .compile_source_with_locale(
+            source,
+            "new-hero.opy",
+            Path::new("."),
+            &Locale::new("en-US"),
+        )
+        .expect("Hero.HUDSON must compile");
+
+    assert!(
+        super::canonical_program(&artifact)
+            .dump()
+            .contains("HUDSON")
+    );
+}
+
+#[test]
 fn invalid_numeric_and_named_team_members_keep_frontend_diagnostics() {
     let compiler = Compiler::new().expect("released Workshop contract must load");
     for (member, expected_message) in [

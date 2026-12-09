@@ -92,6 +92,18 @@
       "cause": "The lowerer resolves catalog member ids verbatim, so `Clipping.DO_NOT_CLIP` compiles natively. Upstream spells the domain `Clip` and has no `DO_NOT_CLIP` member on `Clipping`, so the reference rejects `Unknown member 'DO_NOT_CLIP' of 'Clipping'`; the same member compiles upstream as `Clip.NONE`.",
       "owner": "opy-rs binding",
       "decision": "approved acceptance superset (verbatim catalog-id resolution, crates/opy-rs/src/enums.rs DOMAIN_RENAMES note; the spelling is hidden from lookup by enum_member_spelling); pinned by compiler tests and the enum-catalog-spelling-gap corpus fixture"
+    },
+    {
+      "id": "catalog-member-ahead-of-the-pinned-reference",
+      "status": "unknown-spelling",
+      "functions": [
+        "Hero.HUDSON"
+      ],
+      "variant": ":spelling",
+      "detail": "Unknown hero",
+      "cause": "The member exists only in the workshop-rs catalog, which records Hudson from the official hero surface because the pinned workshop-data export predates the hero (wrightkit/workshop-rs#671). The pinned OverPy reference has no hero entry, so it rejects the bare spelling with `Unknown hero 'HUDSON'`. The lookup advertises the spelling and the lowerer resolves it, the same vocabulary contract the retired-map gap uses.",
+      "owner": "opy-rs binding",
+      "decision": "advertise ahead of the pinned reference (project owner, wrightkit/opy-rs#803): hiding the member would make a live hero unusable in OverPy source until a newer oracle pin. Revert to a crates/opy-rs/src/enums.rs NON_SOURCE_MEMBERS entry if strict reference parity is preferred; pinned by compiler::tests::enum_members and tests/lookup.rs"
     }
   ]
 }

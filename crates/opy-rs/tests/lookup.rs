@@ -200,9 +200,7 @@ fn hero_member_added_after_the_pinned_export_resolves() {
         .find(|hit| matches!(hit, LookupHit::EnumMember { domain, .. } if domain == "Hero"))
     {
         Some(LookupHit::EnumMember {
-            spelling,
-            member,
-            ..
+            spelling, member, ..
         }) => {
             assert_eq!(spelling, "Hero.HUDSON");
             assert_eq!(member, "HUDSON");
