@@ -772,9 +772,9 @@ dependencies = [
 
 [[package]]
 name = "workshop-rs"
-version = "1.32.0"
+version = "1.34.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6ddeb34822ef8379c9538216bbcce432ed04361d7a680dda1fa2876d607ab4af"
+checksum = "e24e3c8e9ded51021bf19f0fccbaf5c7ce0f197fb98ba53f8df751cbfed3398b"
 dependencies = [
  "ahash",
  "aho-corasick",
