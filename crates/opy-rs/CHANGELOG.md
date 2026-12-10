@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.16](https://github.com/wrightkit/opy-rs/compare/v0.4.15...v0.4.16) - 2026-12-10
+
+### Other
+
+- *(deps)* bump workshop-rs to 1.34.0 ([#803](https://github.com/wrightkit/opy-rs/pull/803))
+
 ## [0.4.15](https://github.com/wrightkit/opy-rs/compare/v0.4.14...v0.4.15) - 2026-11-22
 
 ### Fixed
