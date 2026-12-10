@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.17](https://github.com/wrightkit/opy-rs/compare/v0.4.16...v0.4.17) - 2026-12-10
+
+### Added
+
+- *(compat)* expose the catalog-only Doctrine hero like Hudson ([#805](https://github.com/wrightkit/opy-rs/pull/805))
+
 ## [0.4.16](https://github.com/wrightkit/opy-rs/compare/v0.4.15...v0.4.16) - 2026-12-10
 
 ### Other
