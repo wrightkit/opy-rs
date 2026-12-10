@@ -97,13 +97,14 @@
       "id": "catalog-member-ahead-of-the-pinned-reference",
       "status": "unknown-spelling",
       "functions": [
-        "Hero.HUDSON"
+        "Hero.HUDSON",
+        "Hero.DOCTRINE"
       ],
       "variant": ":spelling",
       "detail": "Unknown hero",
-      "cause": "The member exists only in the workshop-rs catalog, which records Hudson from the official hero surface because the pinned workshop-data export predates the hero (wrightkit/workshop-rs#671). The pinned OverPy reference has no hero entry, so it rejects the bare spelling with `Unknown hero 'HUDSON'`. The lookup advertises the spelling and the lowerer resolves it, the same vocabulary contract the retired-map gap uses.",
+      "cause": "The members exist only in the workshop-rs catalog, which records Hudson and Doctrine from the official hero surface because the pinned workshop-data export predates both heroes (wrightkit/workshop-rs#671 and the official hero pages recorded in that catalog's source attribution). The pinned OverPy reference has no hero entry for either, so it rejects the bare spelling with `Unknown hero 'HUDSON'` or `Unknown hero 'DOCTRINE'`. The lookup advertises both spellings and the lowerer resolves them, the same vocabulary contract the retired-map gap uses.",
       "owner": "opy-rs binding",
-      "decision": "advertise ahead of the pinned reference (project owner, wrightkit/opy-rs#803): hiding the member would make a live hero unusable in OverPy source until a newer oracle pin. Revert to a crates/opy-rs/src/enums.rs NON_SOURCE_MEMBERS entry if strict reference parity is preferred; pinned by compiler::tests::enum_members and tests/lookup.rs"
+      "decision": "advertise ahead of the pinned reference (project owner, wrightkit/opy-rs#803 and wrightkit/opy-rs#805): hiding a hero the catalog carries and the official surface documents would make a live hero unusable in OverPy source until a newer oracle pin, and the catalog is the only source for such a hero. Revert to a crates/opy-rs/src/enums.rs NON_SOURCE_MEMBERS entry if strict reference parity is preferred; pinned by compiler::tests::enum_members and tests/lookup.rs"
     }
   ]
 }

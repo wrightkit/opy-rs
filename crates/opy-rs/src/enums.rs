@@ -53,22 +53,20 @@ struct NonSourceMember {
 }
 
 /// Catalog members with no reference source spelling: `LIJIANG_TOWER_LUNAR`
-/// and `DOCTRINE` exist in the workshop-rs catalog while no upstream
-/// release defines a `Domain.MEMBER` spelling for them. Neither the lowerer
-/// nor the lookup exposes them to OverPy source (issue #466). The pinned
-/// oracle never gains new data, so a member leaves this list once an
-/// upstream release spells it: `Map.GRIMSVOTN` left when 9.7.17 defined it
-/// (issue #498).
-const NON_SOURCE_MEMBERS: &[NonSourceMember] = &[
-    NonSourceMember {
-        catalog_domain: "Map",
-        member: "LIJIANG_TOWER_LUNAR",
-    },
-    NonSourceMember {
-        catalog_domain: "Hero",
-        member: "DOCTRINE",
-    },
-];
+/// exists in the workshop-rs catalog while no upstream release defines a
+/// `Domain.MEMBER` spelling for it. Neither the lowerer nor the lookup
+/// exposes it to OverPy source (issue #466).
+///
+/// Heroes are not listed here, even when the pinned reference predates them:
+/// `Hero.DOCTRINE` and `Hero.HUDSON` are catalog-only heroes that the official
+/// hero surface documents, so the catalog is their only source and OverPy
+/// source must be able to name them. Hiding them would make a live hero
+/// unusable; the builtin probe records the divergence instead (see
+/// `tools/overpy/probe-gaps.json`).
+const NON_SOURCE_MEMBERS: &[NonSourceMember] = &[NonSourceMember {
+    catalog_domain: "Map",
+    member: "LIJIANG_TOWER_LUNAR",
+}];
 
 /// The enum-literal receivers the pinned reference exposes: each shares the
 /// base domain's member spellings (`constantValues` builds the literal
