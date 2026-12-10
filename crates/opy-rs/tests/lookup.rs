@@ -189,23 +189,22 @@ fn legacy_hero_spelling_resolves_to_current_member() {
 }
 
 #[test]
-fn hero_member_added_after_the_pinned_export_resolves() {
-    // Hudson is official-source-only in the workshop-rs catalog (season 6,
-    // after the pinned workshop-data export) and absent from the pinned
-    // OverPy reference data. The bump to workshop-rs 1.34.0 exposes the
-    // member; its canonical value must still lower.
-    let hits = results("Hero.HUDSON");
-    match hits
-        .iter()
-        .find(|hit| matches!(hit, LookupHit::EnumMember { domain, .. } if domain == "Hero"))
-    {
-        Some(LookupHit::EnumMember {
-            spelling, member, ..
-        }) => {
-            assert_eq!(spelling, "Hero.HUDSON");
-            assert_eq!(member, "HUDSON");
+fn catalog_only_hero_members_resolve() {
+    // Hudson and Doctrine are official-source-only in the workshop-rs catalog
+    // and absent from the pinned OverPy reference data. The catalog is their
+    // only source, so the lookup advertises both members.
+    for member in ["HUDSON", "DOCTRINE"] {
+        let query = format!("Hero.{member}");
+        let hits = results(&query);
+        match hits
+            .iter()
+            .find(|hit| matches!(hit, LookupHit::EnumMember { domain, .. } if domain == "Hero"))
+        {
+            Some(LookupHit::EnumMember { spelling, .. }) => {
+                assert_eq!(spelling, &query, "{query} must resolve to its own member");
+            }
+            other => panic!("expected a Hero member hit for {query}, got {other:?}"),
         }
-        other => panic!("expected a Hero member hit, got {other:?}"),
     }
 }
 

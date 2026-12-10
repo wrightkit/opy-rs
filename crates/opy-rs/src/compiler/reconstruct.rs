@@ -4046,7 +4046,10 @@ mod tests {
     }
 
     #[test]
-    fn unspellable_hero_filter_is_refused() {
+    fn catalog_only_hero_filter_round_trips() {
+        // Doctrine is catalog-only: no pinned reference release spells the
+        // hero, but the workshop-rs catalog carries it from the official hero
+        // surface, so reconstruction must emit it and re-parse.
         let mut program = Program::new();
         program.global_variable(Variable::with_index("score", 0));
         program.rule(
@@ -4063,8 +4066,11 @@ mod tests {
             }),
         );
 
-        let error = reconstruct(&program).expect_err("a hero with no OPY spelling is refused");
-        assert_eq!(error.issues[0].code, "unsupported-enum-member");
+        let source = reconstruct(&program).expect("a catalog-only hero filter reconstructs");
+        assert!(source.contains("@Hero"), "{source}");
+
+        let reparsed = compile_to_program(&source, "catalog-only-hero.opy");
+        assert!(workshop_rs::compare::equivalent(&program, &reparsed));
     }
 
     #[test]

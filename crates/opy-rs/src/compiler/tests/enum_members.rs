@@ -30,27 +30,30 @@ fn numeric_team_member_reaches_the_canonical_catalog_identity() {
 }
 
 #[test]
-fn hero_added_after_the_pinned_export_reaches_the_canonical_identity() {
-    // Hudson is official-source-only in the workshop-rs catalog and absent
-    // from the pinned OverPy reference data, so the catalog is the only
-    // source for the member. The spelling stays advertised and lowers to
-    // the canonical hero value.
-    let source = "rule \"new hero\":\n    @Event global\n    createDummy(Hero.HUDSON, Team.ALL, 0, vect(0, 0, 0))\n";
-    let artifact = Compiler::new()
-        .expect("released Workshop contract must load")
-        .compile_source_with_locale(
-            source,
-            "new-hero.opy",
-            Path::new("."),
-            &Locale::new("en-US"),
-        )
-        .expect("Hero.HUDSON must compile");
+fn catalog_only_hero_member_reaches_the_canonical_identity() {
+    // Hudson and Doctrine are official-source-only in the workshop-rs catalog
+    // and absent from the pinned OverPy reference data, so the catalog is the
+    // only source for the members. Their spellings stay advertised and lower
+    // to the canonical hero values.
+    let compiler = Compiler::new().expect("released Workshop contract must load");
+    for member in ["HUDSON", "DOCTRINE"] {
+        let source = format!(
+            "rule \"new hero\":\n    @Event global\n    createDummy(Hero.{member}, Team.ALL, 0, vect(0, 0, 0))\n"
+        );
+        let artifact = compiler
+            .compile_source_with_locale(
+                &source,
+                "new-hero.opy",
+                Path::new("."),
+                &Locale::new("en-US"),
+            )
+            .unwrap_or_else(|error| panic!("Hero.{member} must compile: {error}"));
 
-    assert!(
-        super::canonical_program(&artifact)
-            .dump()
-            .contains("HUDSON")
-    );
+        assert!(
+            super::canonical_program(&artifact).dump().contains(member),
+            "missing {member} in the canonical program"
+        );
+    }
 }
 
 #[test]
@@ -162,29 +165,29 @@ fn catalog_only_spellings_name_the_valid_opy_spelling() {
 
 #[test]
 fn catalog_member_without_opy_spelling_reports_unspellable() {
-    // Catalog members no upstream release spells — the workshop-rs catalog
-    // picks content up ahead of upstream, and the spelling contract keeps
-    // rejecting them until an upstream release defines a spelling
-    // (issue #466).
-    for member_expr in ["Map.LIJIANG_TOWER_LUNAR", "Hero.DOCTRINE"] {
-        let domain = member_expr.split('.').next().unwrap();
-        let member = member_expr.split('.').nth(1).unwrap();
-        let report = compile_member(member_expr);
-        assert_eq!(report.compile.status, CompileStatus::Failure);
-        let diagnostic = report
-            .compile
-            .diagnostics
-            .first()
-            .expect("invalid member must report a diagnostic");
-        assert_eq!(diagnostic.code, "unknown-enum-member");
-        assert_eq!(
-            diagnostic.message,
-            format!(
-                "enum '{domain}' has no member '{member}'; the canonical member has \
-                 no OverPy spelling"
-            )
-        );
-    }
+    // `Map.LIJIANG_TOWER_LUNAR` exists in the workshop-rs catalog while no
+    // upstream release defines a spelling for it, so the spelling contract
+    // keeps rejecting it (issue #466). Heroes are never hidden, even when the
+    // pinned reference predates them: `catalog_only_hero_member_reaches_the_canonical_identity`
+    // covers `Hero.DOCTRINE` and `Hero.HUDSON`.
+    let member_expr = "Map.LIJIANG_TOWER_LUNAR";
+    let domain = member_expr.split('.').next().unwrap();
+    let member = member_expr.split('.').nth(1).unwrap();
+    let report = compile_member(member_expr);
+    assert_eq!(report.compile.status, CompileStatus::Failure);
+    let diagnostic = report
+        .compile
+        .diagnostics
+        .first()
+        .expect("invalid member must report a diagnostic");
+    assert_eq!(diagnostic.code, "unknown-enum-member");
+    assert_eq!(
+        diagnostic.message,
+        format!(
+            "enum '{domain}' has no member '{member}'; the canonical member has \
+             no OverPy spelling"
+        )
+    );
 }
 
 #[test]
