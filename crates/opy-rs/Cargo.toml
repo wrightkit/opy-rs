@@ -20,4 +20,4 @@ workshop-rs.workspace = true
 sha2.workspace = true
 
 [target.'cfg(unix)'.dev-dependencies]
-nix = { version = "0.31", default-features = false, features = ["resource", "user"] }
+nix = { version = "0.32", default-features = false, features = ["resource", "user"] }
