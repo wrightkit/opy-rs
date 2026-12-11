@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.18](https://github.com/wrightkit/opy-rs/compare/v0.4.17...v0.4.18) - 2026-12-11
+
+### Other
+
+- update Cargo.toml dependencies
+
 ## [0.4.17](https://github.com/wrightkit/opy-rs/compare/v0.4.16...v0.4.17) - 2026-12-10
 
 ### Added
