@@ -9,15 +9,15 @@ importers:
   .:
     dependencies:
       overpy:
-        specifier: 9.7.17
-        version: 9.7.17
+        specifier: 9.7.22
+        version: 9.7.22
 
 packages:
 
-  overpy@9.7.17:
-    resolution: {integrity: sha512-C5F6btT5yn19BvHuE0bjMuSd/2esebBabmpL4SYLQFuJ4IdouVOKEoMLLuJFAyNc0Phwrolblj5GDkDGYR0ofg==}
+  overpy@9.7.22:
+    resolution: {integrity: sha512-sh/xPg8l1GLnTmO1V0EUMIzRvCI41/epIAM3DCCiBkky5hKZ32k63a/7gqM+0WYziUX79l5yJXxKr1RIVLbOxA==}
     hasBin: true
 
 snapshots:
 
-  overpy@9.7.17: {}
+  overpy@9.7.22: {}
