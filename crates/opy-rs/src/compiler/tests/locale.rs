@@ -144,3 +144,46 @@ fn forward_compilation_emits_native_identities_at_the_workshop_boundary() {
     parser::parse(&artifact.emitted, &catalog, &locale)
         .expect("native output must parse under the canonical catalog");
 }
+
+#[test]
+fn zh_cn_modify_min_max_uses_the_client_operation_spelling() {
+    let source = r#"playervar Test_Score
+playervar Mirror
+
+rule "repro":
+    @Event eachPlayer
+    @Team 2
+    @Condition eventPlayer.isAlive()
+    eventPlayer.Test_Score = max(eventPlayer.Test_Score, getTotalTimeElapsed() + 8)
+    eventPlayer.Test_Score = min(eventPlayer.Test_Score, 4)
+    eventPlayer.Mirror = max(eventPlayer.Test_Score, 10)
+    eventPlayer.Mirror = min(eventPlayer.Test_Score, 20)
+"#;
+    let compiler = Compiler::new().expect("released Workshop contract must load");
+    let catalog = Catalog::builtin().expect("canonical catalog must load");
+    let locale = Locale::new("zh-CN");
+    let artifact = compiler
+        .compile_source_with_locale(source, "repro.opy", Path::new("."), &locale)
+        .expect("min/max assignment must compile in zh-CN");
+    // The client's Modify Variable operation slot spells Max/Min 最大/最小
+    // (wrightkit/opy-rs#814).
+    assert!(
+        artifact
+            .emitted
+            .contains("修改玩家变量(事件玩家, Test_Score, 最大, 加(总计消耗时间, 8));"),
+        "{}",
+        artifact.emitted
+    );
+    assert!(
+        artifact
+            .emitted
+            .contains("修改玩家变量(事件玩家, Test_Score, 最小, 4);"),
+        "{}",
+        artifact.emitted
+    );
+    // Max(...)/Min(...) values keep 较大/较小.
+    assert!(artifact.emitted.contains("较大("), "{}", artifact.emitted);
+    assert!(artifact.emitted.contains("较小("), "{}", artifact.emitted);
+    parser::parse(&artifact.emitted, &catalog, &locale)
+        .expect("zh-CN output must reparse under the canonical catalog");
+}
